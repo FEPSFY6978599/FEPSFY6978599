@@ -84,8 +84,8 @@
 <hr>
   
 <h3 id="Introduction">Introduction</h3>
-  <p class="ex1">
-    <pre>
+  <p>
+    <pre id="introcount">
       type Ia supernovas(Baade & Zwicky 1934) are used for the measurement of standardized candles for determining long distances in the universe since they have predicable peak luminosities. 
 Stars go supernova when they reach their critical mass limit by stealing matter from a companion star until it's mass is around 1.39 times that of the mass of our Sun.
 
@@ -94,10 +94,8 @@ Stars go supernova when they reach their critical mass limit by stealing matter 
 
 <h3 id="Analysis and discussion">Analysis and discussion</h3>
   <p class="ex1">
-    <pre>
-      cont
-      
-      
+    <pre id="analysiscount">
+      cont 
       
     </pre>
 
@@ -182,8 +180,8 @@ Waade and Zwicky(1934) - Cosmic Rays from Super-Novae, published in the Proceedi
   // Function to calculate and display total word count from selected sections
   function displayTotalWordCount() {
     // Calculate word count for each section and accumulate the total
-    const IntroductionCount = displayWordCount("Introduction");
-    const AnalysisCount = displayWordCount("Analysis and discussion");
+    const IntroductionCount = displayWordCount("introcount");
+    const AnalysisCount = displayWordCount("analysiscount");
     // Calculate the sum of all selected sections
     const totalWordCount = IntroductionCount + AnalysisCount;
     // Display the total word count
