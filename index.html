@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ENG0018 - URN 6978599</title>
+  
   <style>
     :root {
       --bg: #f8f9fa;
@@ -87,15 +88,24 @@
       white-space: pre-line;
     }
 
+    .formula-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 0.75rem 0 1rem;
+    }
+
     .formula-left {
       text-align: left;
-      margin: 0.75rem 0 1rem;
+      margin: 0;
       padding-left: 0.25rem;
       font-size: 1.45rem;
     }
 
     .formula-left math {
-      display: block;
+      display: inline-block;
       text-align: left;
       margin-left: 0;
       margin-right: auto;
@@ -233,32 +243,68 @@
       <div id="analysis-cont">
         <p>as stated before, due to the predictable nature of the peak luminsity and the similar mass thersholds, the type Ia supernova can be used as a means to measure the universe using the inverse square law(Keplar, 1604) from how bright it appears from earth(using its lux value)</p>
         <p>The inverse square law is given by:</p>
-        <div class="formula-left">
-          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-            <mi>F</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mi>L</mi>
-              <mrow>
-                <mn>4</mn>
-                <mi>&pi;</mi>
-                <msup>
-                  <mi>d</mi>
-                  <mn>2</mn>
-                </msup>
-              </mrow>
-            </mfrac>
-          </math>
+        <div class="formula-row">
+          <div class="formula-left">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mi>F</mi>
+              <mo>=</mo>
+              <mfrac>
+                <mi>L</mi>
+                <mrow>
+                  <mn>4</mn>
+                  <mi>&pi;</mi>
+                  <msup>
+                    <mi>d</mi>
+                    <mn>2</mn>
+                  </msup>
+                </mrow>
+              </mfrac>
+            </math>
+          </div>
+          <div class="formula-left">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mi>d</mi>
+              <mo>=</mo>
+              <msqrt>
+                <mfrac>
+                  <mi>L</mi>
+                  <mrow>
+                    <mn>4</mn>
+                    <mi>&pi;</mi>
+                    <mi>F</mi>
+                  </mrow>
+                </mfrac>
+              </msqrt>
+            </math>
+          </div>
         </div>
-        <p>where:</p>
-        <ul>
-          <li>F= Brightness(Lux) measuered from earth</li>
-          <li>L= Luminosity(Watt) emitted from the body</li>
-          <li>d= Distance(Metres) from earth</li>
-        </ul>
+       
       </div>
     </section>
-
+<table id="symbol-table", style="width:110%">
+  <tr>
+    <th>Symbol</th>
+    <th>Unit</th>
+    <th>What it is</th>
+  </tr>
+  <tr>
+    <td><b>F</b></td>
+    <td>Brightness (Lux)</td>
+    <td>Power received per unit area hitting Earth</td>
+  </tr>
+  <tr>
+    <td><b>L</b></td>
+    <td>Luminosity (Watts)</td>
+    <td>Power emitted from the body in all directions</td>
+  <tr>
+  <td><b>d</b></td>
+  <td>Distance (Metres)</td>
+  <td>Distance from Earth</td>
+  </tr>
+  
+    
+  </tr>
+</table>
 <section>
       <h3 id="References">References</h3>
 
@@ -336,20 +382,20 @@
       return wordArray.length;
     }
 
-    function displayTotalWordCount() {
-      const totalWordCount =
-        displayWordCount("abstractcount") +
-        displayWordCount("introcount") +
-        displayWordCount("introcount-cont") +
-        displayWordCount("analysiscount") +
-        displayWordCount("analysis-cont");
+function displayTotalWordCount() {
+  const totalWordCount =
+    displayWordCount("abstractcount") +
+    displayWordCount("introcount") +
+    displayWordCount("introcount-cont") +
+    displayWordCount("analysiscount") +
+    displayWordCount("analysis-cont") +
+    displayWordCount("symbol-table");
 
-      const outputEl = document.getElementById("totalWordCount");
-      if (outputEl) {
-        outputEl.innerText = `Total word count: ${totalWordCount}`;
-      }
-    }
-
+  const outputEl = document.getElementById("totalWordCount");
+  if (outputEl) {
+    outputEl.innerText = `Total word count: ${totalWordCount}`;
+  }
+}
     window.addEventListener('DOMContentLoaded', () => {
       getLastUpdatedTime();
       displayTotalWordCount();
