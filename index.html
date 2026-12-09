@@ -187,7 +187,7 @@
 
     <section>
       <h3 id="Abstract">Abstract</h3>
-      <p>this document explains how supernova's form and how they're used to measure distances in the universe aswell as their relations to the hubble constant</p>
+      <p id="abstractcount">this document explains how supernova's form and how they're used to measure distances in the universe aswell as their relations to the hubble constant</p>
     </section>
 
     <section>
@@ -201,7 +201,7 @@
       <p id="imgtext" class="caption">credits: Astra-Edu</p>
 
       <p id="introcount-cont">for stars to go type ia supernnova, mass is stolen from a companion star, typically a white dwarf star that orbits close to it. the two stars will gradually spin towards eachother as they lose energy and merge comining the mass and inwards pressure causing a supernova explosion.
-          stars stay stable for millions of years due to the pressure pusing outwards from nuclear fusion of all the layers which balances the immense inwards pressure from gravity due to its size. and when colliding with the two star the pressure causes the core to reach critical density and form heavier elements from light ones (such as iron from carbon and oxygen).
+          stars stay stable for millions of years due to the pressure pushing outwards from nuclear fusion of all the layers which balances the immense inwards pressure from gravity due to its size. and when colliding with the two star the pressure causes the core to reach critical density and form heavier elements from light ones (such as iron from carbon and oxygen).
 
         all these explosions happen at very predictable limits since when they reach critical density from taking stealing too much mass at very similar thresholds. and due to them all reaching such similar rates of explosion, astronomers and scientists can use these as bases for standard candles due to their consistant peak brightness
       further information on the light curves will be formed in the analysis section.
@@ -210,7 +210,15 @@
 
     <section>
       <h3 id="Analysis and discussion">Analysis and discussion</h3>
-      <p id="analysiscount">**have the graph of luminosity and redshift of all supernovas in a table here aswell as the critical density of the universe</p>
+      <p id="analysiscount">
+        **have the graph of luminosity and redshift of all supernovas in a table here aswell as the critical density of the universe
+    the graph below shows the lumisity over time( Cadonau,1987) </p>
+
+      <img src="light-graph-supernova.jpeg" alt="luminosity graph">
+      <p id="imgtext2" class="caption">credits: Astra-Edu</p>
+      <p id="analysis-cont">
+      hello
+      </p>
     </section>
 
     <section>
@@ -222,14 +230,10 @@
       </ul>
     </section>
 
-    <!-- #####################################################################
-    ////   ##########################  EXTRA STUFF    ######################
-    ///   ################################################################-->
-
     <div class="status-box">
       <div id="last-updated">Loading last update time...</div>
       <button type="button" onclick="verifyLastUpdatedTime()">Verify Last Modified Time</button>
-      <p id="totalWordCount"></p>
+      <p id="totalWordCount">Total word count: 0</p>
     </div>
   </div>
 
@@ -269,19 +273,31 @@
     }
 
     function displayWordCount(sectionId) {
-      const text = document.getElementById(sectionId).textContent;
-      const wordArray = text.trim().split(/\s+/).filter(Boolean);
+      const element = document.getElementById(sectionId);
+      if (!element) return 0;
+
+      // Remove draft note lines starting with ** if present
+      const cleanedText = element.textContent
+        .split('\n')
+        .filter(line => !line.trim().startsWith('**'))
+        .join(' ');
+
+      const wordArray = cleanedText.trim().split(/\s+/).filter(Boolean);
       return wordArray.length;
     }
 
     function displayTotalWordCount() {
-      const introductionCount =
+      const totalWordCount =
+        displayWordCount("abstractcount") +
         displayWordCount("introcount") +
-        displayWordCount("imgtext") +
-        displayWordCount("introcount-cont");
-      const analysisCount = displayWordCount("analysiscount");
-      const totalWordCount = introductionCount + analysisCount;
-      document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+        displayWordCount("introcount-cont") +
+        displayWordCount("analysiscount") +
+        displayWordCount("analysis-cont");
+
+      const outputEl = document.getElementById("totalWordCount");
+      if (outputEl) {
+        outputEl.innerText = `Total word count: ${totalWordCount}`;
+      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
