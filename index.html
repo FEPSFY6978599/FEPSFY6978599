@@ -221,6 +221,7 @@
     <br>
         Stars are comprised of many elements that are nested in an "onion pattern"(CESAR,no date) with the outermost element undergoing nuclear fusion at all times to keep the star from crushing on itself</p>
 
+      <p id="imgheader" class="caption">Diagram of all the layers of elements contained in a star</p>
       <img src="star-materials-diagram(1).jpg" alt="star materials">
       <p id="imgtext" class="caption">credits: Astra-Edu</p>
 
@@ -230,8 +231,7 @@
     <b>Type Ia Supernova explosions</b>
 </font>           
         Typically stars go supernova though the nuclear fusion of the layers which release outwards pressure that counters the gravitational pressure preventing collapse, where once all layers have undergone fusion and only the iron ash layer (the core of the star) is left.
-        The iron ash core doesnt work as fuel since it consumes energy instead of releasing it. causing the gravity to crush the entire star within seconds once it reaches the mass limit( around 1.4 solar masses or roughly 2.784 &times; 10<sup>30</sup> kilograms)
-        
+        The iron ash core doesnt work as fuel, since heavier elements require more energy to for nuclear fusion, and iron consumes energy than it releases.Causing an energy deficiet which allows gravity to crush the entire star within seconds once it reaches the mass limit
         
  <font size="3">  
     <b>Typical Supernova explosions</b>
@@ -257,7 +257,7 @@ When charted on a graph againts time, Supernovae reach thier peak luminosity wit
     The graph below shows the lumisity over time of Supernovae 22 SNe Ia at differnt at different stages after going supernova( Cadonau,1987) </p>
 
 
-        <p id="imgtext2" class="caption">Graph of Luminosity  againts time</p>
+        <p id="imgheader2" class="caption">Graph of Luminosity  againts time</p>
       <img src="light-graph-supernova(1).jpeg" alt="luminosity graph">
       <p id="imgtext2" class="caption">credits:Cadonau (1987)</p>
       <div id="analysis-cont">
@@ -414,12 +414,16 @@ When charted on a graph againts time, Supernovae reach thier peak luminosity wit
       return wordArray.length;
     }
 
-    function displayTotalWordCount() {
+function displayTotalWordCount() {
       const totalWordCount =
         displayWordCount("abstractcount") +
         displayWordCount("introcount") +
+        displayWordCount("imgheader") +
+        displayWordCount("imgtext") +
         displayWordCount("introcount-cont") +
         displayWordCount("analysiscount") +
+        displayWordCount("imgheader2") +
+        displayWordCount("imgtext2") +
         displayWordCount("analysis-cont") +
         displayWordCount("symbol-table") +
         displayWordCount("hubblecount");
