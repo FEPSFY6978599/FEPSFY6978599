@@ -87,6 +87,12 @@
       white-space: pre-line;
     }
 
+    .caption {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
     hr {
       border: 0;
       border-top: 1px solid var(--border);
@@ -187,16 +193,20 @@
     <section>
       <h3 id="Introduction">Introduction</h3>
       <p id="introcount">type Ia supernovas(Baade &amp; Zwicky, 1934) are used for the measurement of standardized candles for determining long distances in the universe since they have predicable peak luminosities.
-Stars undergo supernova when they reach their critical mass limit by stealing matter from a companion star until it's mass is around 1.39 times that of the mass of our Sun.
+    Stars undergo supernova when they reach their critical mass limit by stealing matter from a companion star until it's mass is around 1.39 times that of the mass of our Sun.
     <br>
-        Stars are comprised of many elements that are nested in an "onion patter"(CESAR,no date) comprised of many elements shown in the figure below
-        <br>
-        <img src="star-materials-diagram(1).jpg" alt="star materials">
-        <p style="text-align: center">credits: Astra-Edu</p>
+        Stars are comprised of many elements that are nested in an "onion patter"(CESAR,no date) comprised of many elements shown in the figure below</p>
 
-        
+      <img src="star-materials-diagram(1).jpg" alt="star materials">
+      <p id="imgtext" class="caption">credits: Astra-Edu</p>
+
+      <p id="introcount-cont">for stars to go type ia supernnova, mass is stolen from a companion star, typically a white dwarf star that orbits close to it. the two stars will gradually spin towards eachother as they lose energy and merge comining the mass and inwards pressure causing a supernova explosion.
+          stars stay stable for millions of years due to the pressure pusing outwards from nuclear fusion of all the layers which balances the immense inwards pressure from gravity due to its size. and when colliding with the two star the pressure causes the core to reach critical density and form heavier elements from light ones
+          (such as iron from carbon and oxygen).
+
+        all these explosions happen at very predictable limits since when they reach critical density from taking stealing too much mass at very similar thresholds. and due to them all reaching such similar rates of explosion, astronomers and scientists can use these as bases for standard candles due to their consistant peak brightness
+      further information on the light curves will be formed in the analysis section.
       </p>
-      
     </section>
 
     <section>
@@ -206,24 +216,17 @@ Stars undergo supernova when they reach their critical mass limit by stealing ma
 
     <section>
       <h3 id="References">References</h3>
-      <p>
-<ul>
-  <li>  Waade and Zwicky(1934) - <a href="https://www.pnas.org/doi/10.1073/pnas.20.5.259">Cosmic Rays from Super-Novae, published in the Proceedings of the National Academy of Sciences (PNAS</a>)   </li>
-  <li><a href="https://cesar.esa.int/index.php?Section=SSE_The_Hertzsprung_Russel_Diagram">CESAR science and astronomy research(no date) - life of stars</a>     </li>
-  <li>Milk</li>
-</ul>  
-        
-       </p>
-
-      
+      <ul>
+        <li>Waade and Zwicky(1934) - <a href="https://www.pnas.org/doi/10.1073/pnas.20.5.259">Cosmic Rays from Super-Novae, published in the Proceedings of the National Academy of Sciences (PNAS)</a></li>
+        <li><a href="https://cesar.esa.int/index.php?Section=SSE_The_Hertzsprung_Russel_Diagram">CESAR science and astronomy research(no date) - life of stars</a></li>
+        <li>Milk</li>
+      </ul>
     </section>
 
+    <!-- #####################################################################
+    ////   ##########################  EXTRA STUFF    ######################
+    ///   ################################################################-->
 
-<!-- #####################################################################
- ////   ##########################  EXTRA STUFF    ######################
- ///   ################################################################-->
-    
-    
     <div class="status-box">
       <div id="last-updated">Loading last update time...</div>
       <button type="button" onclick="verifyLastUpdatedTime()">Verify Last Modified Time</button>
@@ -265,7 +268,7 @@ Stars undergo supernova when they reach their critical mass limit by stealing ma
       await getLastUpdatedTime();
       alert("Last modified time has been successfully verified from GitHub API.");
     }
-  
+
     function displayWordCount(sectionId) {
       const text = document.getElementById(sectionId).textContent;
       const wordArray = text.trim().split(/\s+/).filter(Boolean);
@@ -273,7 +276,10 @@ Stars undergo supernova when they reach their critical mass limit by stealing ma
     }
 
     function displayTotalWordCount() {
-      const introductionCount = displayWordCount("introcount");
+      const introductionCount =
+        displayWordCount("introcount") +
+        displayWordCount("imgtext") +
+        displayWordCount("introcount-cont");
       const analysisCount = displayWordCount("analysiscount");
       const totalWordCount = introductionCount + analysisCount;
       document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
